@@ -5,658 +5,856 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pixora — Site-uri pentru afaceri locale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#08080F;
-  --bg2:#0F0F1C;
-  --bg3:#141428;
-  --accent:#5B3FF8;
-  --accent-light:#9580FF;
-  --accent-dim:rgba(91,63,248,.12);
-  --accent-border:rgba(91,63,248,.35);
-  --white:#FFFFFF;
-  --muted:#7A7A9A;
-  --faint:#2A2A42;
-  --text:#E8E8F0;
+  --bg:#08080F;--bg2:#0F0F1C;--bg3:#141428;
+  --accent:#5B3FF8;--al:#9580FF;
+  --adim:rgba(91,63,248,.12);--aborder:rgba(91,63,248,.3);
+  --muted:#7A7A9A;--faint:#2A2A42;--text:#E8E8F0;
 }
-html{scroll-behavior:smooth;font-size:16px}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
-img{max-width:100%}
 ::selection{background:var(--accent);color:#fff}
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--faint);border-radius:3px}
-
-/* ── LAYOUT ── */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--faint);border-radius:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 40px}
-@media(max-width:768px){.wrap{padding:0 20px}}
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(8,8,15,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s}
-.nav-logo{font-size:19px;font-weight:800;letter-spacing:-.5px;color:#fff}
-.nav-logo em{color:var(--accent-light);font-style:normal}
-.nav-links{display:flex;align-items:center;gap:32px}
-.nav-links a:not(.nav-cta){font-size:14px;color:var(--muted);transition:color .2s;font-weight:500}
-.nav-links a:not(.nav-cta):hover{color:#fff}
-.nav-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:9px 22px;border-radius:8px;letter-spacing:.01em;transition:opacity .2s,transform .2s}
-.nav-cta:hover{opacity:.88;transform:translateY(-1px)}
-@media(max-width:640px){.nav-links .hide{display:none};nav{padding:0 20px}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(8,8,15,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);transition:transform .3s}
+.logo{font-size:19px;font-weight:800;letter-spacing:-.5px;color:#fff;cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif}
+.logo em{color:var(--al);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links button{font-size:14px;color:var(--muted);font-weight:500;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .2s;padding:0}
+.nav-links button:hover{color:#fff}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:9px 22px!important;border-radius:8px!important;font-weight:700!important;font-size:13px!important}
 
-/* ── HERO ── */
-#hero{min-height:100vh;display:flex;align-items:center;padding-top:60px;position:relative;overflow:hidden}
-.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(91,63,248,.18) 0%,transparent 70%);top:50%;left:35%;transform:translate(-50%,-50%);pointer-events:none}
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;padding:13px 28px;border-radius:9px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(91,63,248,.4)}
+.btn-g{background:transparent;color:var(--muted);border:1px solid var(--faint)}
+.btn-g:hover{border-color:rgba(255,255,255,.2);color:#fff}
+
+/* TYPE */
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
+h1{font-size:clamp(2.8rem,5.2vw,4.2rem)}
+h2{font-size:clamp(2rem,3.8vw,2.9rem)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--al);margin-bottom:16px;display:block}
+
+/* UTILS */
+.hr{height:1px;background:rgba(255,255,255,.07)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.v{opacity:1;transform:none}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:60px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(91,63,248,.15) 0%,transparent 70%);top:50%;left:40%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
 .hero-inner{display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center;position:relative;z-index:1}
-@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:56px}}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-light);margin-bottom:28px;opacity:0;animation:fadeUp .6s .1s ease forwards}
-.hero-eyebrow span{width:24px;height:1px;background:var(--accent-light)}
-h1{font-size:clamp(2.8rem,5.5vw,4.2rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;color:#fff;margin-bottom:28px;opacity:0;animation:fadeUp .6s .2s ease forwards}
-h1 .typed-wrap{display:inline-block;color:var(--accent-light)}
-.cursor{display:inline-block;width:3px;height:.9em;background:var(--accent-light);margin-left:2px;vertical-align:middle;animation:blink .85s step-end infinite}
-.hero-sub{font-size:18px;color:var(--muted);max-width:480px;line-height:1.75;margin-bottom:40px;opacity:0;animation:fadeUp .6s .35s ease forwards}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .45s ease forwards}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;padding:13px 28px;border-radius:9px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;letter-spacing:.01em}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(91,63,248,.4)}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:600;font-size:15px;padding:13px 28px;border-radius:9px;border:1px solid var(--faint);cursor:pointer;transition:border-color .2s,color .2s}
-.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:#fff}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--al);margin-bottom:28px}
+.hero-eyebrow span{width:24px;height:1px;background:var(--al)}
+.typed-color{color:var(--al)}
+.cursor{display:inline-block;width:3px;height:.85em;background:var(--al);margin-left:2px;vertical-align:middle;animation:blink .85s step-end infinite}
 
-/* Hero mockup */
-.hero-mockup{background:var(--bg2);border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(91,63,248,.1);opacity:0;animation:fadeUp .8s .5s ease forwards}
-.mockup-bar{background:rgba(255,255,255,.04);padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px}
-.mock-dots{display:flex;gap:5px}
-.mock-dot{width:10px;height:10px;border-radius:50%}
-.mock-url{flex:1;background:rgba(255,255,255,.05);border-radius:5px;padding:5px 10px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.mock-lock{width:10px;height:10px;opacity:.5}
-.mockup-body{padding:20px}
-.mock-hero-block{background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:10px;padding:24px 20px;margin-bottom:16px;text-align:center}
-.mock-h{height:10px;border-radius:4px;background:rgba(149,128,255,.5);margin:0 auto 8px}
-.mock-p{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:0 auto 6px}
-.mock-btn-demo{display:inline-block;background:var(--accent);border-radius:6px;padding:7px 20px;margin-top:8px}
-.mock-btn-inner{height:6px;width:48px;background:rgba(255,255,255,.7);border-radius:3px}
-.mock-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
-.mock-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:10px}
-.mock-icon{width:20px;height:20px;border-radius:5px;background:var(--accent-dim);border:1px solid var(--accent-border);margin-bottom:8px}
-.mock-label{height:5px;border-radius:3px;background:rgba(255,255,255,.12);width:70%}
-.mock-tags{display:flex;gap:6px;flex-wrap:wrap}
-.mock-tag{font-size:10px;background:rgba(91,63,248,.15);border:1px solid rgba(91,63,248,.25);border-radius:20px;padding:3px 10px;color:var(--accent-light);font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:5px}
-.pulse-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0;animation:pulse 2s ease infinite}
+/* MOCKUP */
+.mockup{background:var(--bg2);border:1px solid rgba(255,255,255,.09);border-radius:14px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.mbar{background:rgba(255,255,255,.04);padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px}
+.mdots{display:flex;gap:5px}
+.mdot{width:10px;height:10px;border-radius:50%}
+.murl{flex:1;background:rgba(255,255,255,.05);border-radius:5px;padding:5px 10px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.mbody{padding:20px}
+.mhero-b{background:var(--adim);border:1px solid var(--aborder);border-radius:10px;padding:24px 20px;margin-bottom:14px;text-align:center}
+.mh{height:10px;border-radius:4px;background:rgba(149,128,255,.5);margin:0 auto 8px}
+.mp{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:0 auto 6px}
+.mbtn-d{display:inline-block;background:var(--accent);border-radius:6px;padding:7px 20px;margin-top:8px}
+.mbtn-i{height:6px;width:48px;background:rgba(255,255,255,.7);border-radius:3px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:10px}
+.micon{width:20px;height:20px;border-radius:5px;background:var(--adim);border:1px solid var(--aborder);margin-bottom:8px}
+.mlabel{height:5px;border-radius:3px;background:rgba(255,255,255,.12);width:70%}
+.mtags{display:flex;gap:6px;flex-wrap:wrap}
+.mtag{font-size:10px;background:rgba(91,63,248,.15);border:1px solid rgba(91,63,248,.25);border-radius:20px;padding:3px 10px;color:var(--al);font-weight:600;display:flex;align-items:center;gap:5px}
+.pdot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s ease infinite}
 
-/* ── TICKER ── */
+/* TICKER */
 .ticker{border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:13px 0;overflow:hidden}
-.ticker-inner{display:flex;animation:ticker 30s linear infinite;width:max-content}
-.ticker-item{display:flex;align-items:center;gap:20px;padding:0 40px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.ticker-sep{width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.tinner{display:flex;animation:tk 30s linear infinite;width:max-content}
+.titem{display:flex;align-items:center;gap:20px;padding:0 40px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tsep{width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0}
 
-/* ── SECTIONS ── */
+/* SECTIONS */
 section{padding:100px 0}
-@media(max-width:768px){section{padding:70px 0}}
-.section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-light);margin-bottom:16px;display:block}
-h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
-.section-intro{font-size:17px;color:var(--muted);line-height:1.8;max-width:520px}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden}
+.svc{background:var(--bg);padding:32px;transition:background .25s}
+.svc:hover{background:var(--bg2)}
+.svc-icon{width:40px;height:40px;border-radius:10px;background:var(--adim);border:1px solid var(--aborder);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--al)}
+.svc h3{font-size:16px;margin-bottom:10px}
+.svc p{font-size:14px;color:var(--muted);line-height:1.7}
+.stag{font-size:11px;color:var(--al);background:rgba(91,63,248,.08);border:1px solid rgba(91,63,248,.18);border-radius:20px;padding:3px 9px;font-weight:600}
+.stags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 
-/* ── SERVICES ── */
-.services-header{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:60px}
-@media(max-width:768px){.services-header{grid-template-columns:1fr}}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden}
-@media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.services-grid{grid-template-columns:1fr}}
-.service-card{background:var(--bg);padding:32px;transition:background .25s}
-.service-card:hover{background:var(--bg2)}
-.service-icon{width:40px;height:40px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
-.service-icon svg{color:var(--accent-light)}
-.service-card h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:-.02em}
-.service-card p{font-size:14px;color:var(--muted);line-height:1.7}
-.service-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
-.stag{font-size:11px;color:var(--accent-light);background:rgba(91,63,248,.08);border:1px solid rgba(91,63,248,.18);border-radius:20px;padding:3px 9px;font-weight:600}
+/* PROCESS */
+.proc-bg{background:var(--bg2)}
+.proc-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px}
+.proc-step{padding-right:48px}
+.proc-step+.proc-step{border-left:1px solid var(--faint);padding-left:48px;padding-right:0}
+.proc-step:last-child{padding-right:0}
+.snum{font-size:48px;font-weight:800;color:var(--accent);opacity:.2;line-height:1;margin-bottom:20px}
+.proc-step h3{font-size:19px;margin-bottom:12px}
+.proc-step p{font-size:14px;color:var(--muted);line-height:1.75}
+.proc-note{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--al);font-weight:600;margin-top:16px}
+.proc-note::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--al)}
 
-/* ── PROCESS ── */
-#proces{background:var(--bg2)}
-.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px}
-@media(max-width:768px){.process-grid{grid-template-columns:1fr;gap:40px}}
-.process-step{padding-right:48px}
-.process-step:not(:last-child){border-right:1px solid var(--faint)}
-.process-step:not(:first-child){padding-left:48px;padding-right:0}
-.process-step:last-child{padding-right:0}
-@media(max-width:768px){.process-step,.process-step:not(:last-child),.process-step:not(:first-child){border:none;padding:0}}
-.step-n{font-size:48px;font-weight:800;color:var(--accent);opacity:.2;line-height:1;margin-bottom:20px;letter-spacing:-.04em}
-.process-step h3{font-size:19px;font-weight:700;color:#fff;margin-bottom:12px;letter-spacing:-.02em}
-.process-step p{font-size:14px;color:var(--muted);line-height:1.75}
-.process-note{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--accent-light);font-weight:600;margin-top:16px;letter-spacing:.04em}
-.process-note::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent-light);flex-shrink:0}
+/* MODELS PAGE */
+.models-header{padding:100px 0 56px;text-align:center;position:relative;overflow:hidden}
+.models-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(91,63,248,.13) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:56px;flex-wrap:wrap}
+.tab{padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--faint);color:var(--muted);background:transparent;font-family:'DM Sans',sans-serif;transition:all .2s}
+.tab:hover{border-color:rgba(255,255,255,.2);color:#fff}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.model-pane{display:none}.model-pane.active{display:block}
+.model-grid{display:grid;grid-template-columns:1fr 460px;gap:60px;align-items:start;margin-bottom:72px}
 
-/* ── PRICING ── */
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;margin-top:64px}
-@media(max-width:900px){.pricing-grid{grid-template-columns:1fr}}
-.price-card{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:36px 32px;display:flex;flex-direction:column;gap:28px;transition:border-color .25s}
-.price-card:hover{border-color:rgba(91,63,248,.3)}
-.price-card.featured{background:rgba(91,63,248,.07);border-color:var(--accent)}
-.price-name{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.price-badge{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-left:10px}
-.price-amount{display:flex;align-items:baseline;gap:4px}
-.price-currency{font-size:20px;font-weight:500;color:var(--muted);margin-top:4px}
-.price-value{font-size:52px;font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1}
-.price-period{font-size:14px;color:var(--muted);margin-left:4px}
-.price-desc{font-size:14px;color:var(--muted);line-height:1.65}
-.price-divider{height:1px;background:rgba(255,255,255,.07)}
-.price-features{display:flex;flex-direction:column;gap:12px}
-.feat{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted);line-height:1.5}
-.feat-check{width:18px;height:18px;border-radius:50%;background:rgba(91,63,248,.15);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.feat-check svg{color:var(--accent-light)}
-.price-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all .2s;text-align:center}
-.price-btn.primary{background:var(--accent);color:#fff}
-.price-btn.primary:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(91,63,248,.4)}
-.price-btn.outline{background:transparent;color:var(--muted);border:1px solid var(--faint)}
-.price-btn.outline:hover{border-color:rgba(255,255,255,.2);color:#fff}
+/* BROWSER CHROME */
+.browser{background:var(--bg2);border:1px solid rgba(255,255,255,.09);border-radius:14px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.bbar{background:rgba(255,255,255,.04);padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px}
+.bdots{display:flex;gap:5px}
+.bdot{width:10px;height:10px;border-radius:50%}
+.burl{flex:1;background:rgba(255,255,255,.05);border-radius:5px;padding:5px 10px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
 
-/* ── CONTACT ── */
-#contact{background:var(--bg2)}
+/* ─── RESTAURANT DEMO ─── */
+.rest{font-family:'DM Sans',sans-serif}
+.rest-nav{background:#111008;padding:0 20px;height:44px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(232,192,122,.12)}
+.rest-logo{font-size:15px;font-weight:800;color:#e8c07a;letter-spacing:-.02em}
+.rest-nav-links{display:flex;gap:18px}
+.rest-nav-links span{font-size:11px;color:rgba(255,255,255,.45);font-weight:500;cursor:pointer}
+.rest-hero{position:relative;background:linear-gradient(160deg,#1a0d00,#0d0700);padding:36px 24px 28px;text-align:center;border-bottom:1px solid rgba(232,192,122,.1)}
+.rest-hero-label{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e8c07a;border:1px solid rgba(232,192,122,.3);border-radius:20px;padding:3px 12px;margin-bottom:12px}
+.rest-hero-h1{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.15;letter-spacing:-.03em}
+.rest-hero-sub{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:18px;line-height:1.5}
+.rest-hero-btns{display:flex;gap:8px;justify-content:center}
+.rest-btn-a{background:#e8c07a;color:#111008;font-size:11px;font-weight:800;padding:8px 16px;border-radius:6px;letter-spacing:.02em}
+.rest-btn-b{background:transparent;border:1px solid rgba(232,192,122,.3);color:#e8c07a;font-size:11px;font-weight:600;padding:8px 14px;border-radius:6px}
+.rest-info-bar{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,.07)}
+.rest-info-item{flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-right:1px solid rgba(255,255,255,.07)}
+.rest-info-item:last-child{border-right:none}
+.rest-info-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(232,192,122,.6)}
+.rest-info-val{font-size:11px;color:#fff;font-weight:500}
+.rest-menu-section{padding:16px 20px}
+.rest-menu-cat{display:flex;gap:8px;margin-bottom:14px;overflow:hidden}
+.rest-cat{font-size:10px;font-weight:700;padding:5px 12px;border-radius:20px;cursor:pointer;white-space:nowrap}
+.rest-cat.active{background:#e8c07a;color:#111008}
+.rest-cat:not(.active){background:rgba(255,255,255,.05);color:rgba(255,255,255,.4)}
+.rest-items{display:flex;flex-direction:column;gap:6px}
+.rest-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px}
+.rest-item-l{flex:1}
+.rest-item-name{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px}
+.rest-item-desc{font-size:10px;color:rgba(255,255,255,.35)}
+.rest-item-price{font-size:13px;font-weight:800;color:#e8c07a;margin-left:12px;white-space:nowrap}
+.rest-footer{padding:12px 20px 16px;display:flex;gap:8px;border-top:1px solid rgba(255,255,255,.06)}
+.rest-badge{font-size:9px;background:rgba(232,192,122,.08);border:1px solid rgba(232,192,122,.18);border-radius:20px;padding:3px 9px;color:#e8c07a;font-weight:600;display:flex;align-items:center;gap:4px}
+.badge-green{background:rgba(74,222,128,.08)!important;border-color:rgba(74,222,128,.2)!important;color:#4ade80!important}
+
+/* ─── SALON DEMO ─── */
+.salon-nav{background:#09090f;padding:0 20px;height:44px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(91,63,248,.15)}
+.salon-logo{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.salon-logo em{color:var(--al);font-style:normal}
+.salon-hero{background:linear-gradient(160deg,#0a0718,#06040e);padding:28px 24px;text-align:center;border-bottom:1px solid rgba(91,63,248,.12)}
+.salon-label{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--al);border:1px solid var(--aborder);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+.salon-h1{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.03em;line-height:1.15}
+.salon-sub{font-size:11px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.salon-btn{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:8px 18px;border-radius:6px;display:inline-block}
+.salon-stats{display:flex;border-bottom:1px solid rgba(91,63,248,.12)}
+.salon-stat{flex:1;padding:10px;text-align:center;border-right:1px solid rgba(91,63,248,.1)}
+.salon-stat:last-child{border-right:none}
+.salon-stat-v{font-size:16px;font-weight:800;color:var(--al)}
+.salon-stat-l{font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:.05em}
+.salon-svcs{padding:14px 20px}
+.salon-svcs-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.salon-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.salon-card{background:rgba(91,63,248,.07);border:1px solid rgba(91,63,248,.18);border-radius:8px;padding:10px 12px}
+.salon-card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.salon-card-name{font-size:11px;font-weight:700;color:#fff;margin-bottom:2px}
+.salon-card-time{font-size:10px;color:var(--muted)}
+.salon-card-price{font-size:13px;font-weight:800;color:var(--al)}
+.salon-prog{padding:10px 20px 16px}
+.salon-prog-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.salon-slots{display:flex;gap:6px}
+.salon-slot{flex:1;border-radius:6px;padding:6px 4px;text-align:center;font-size:9px;font-weight:700;letter-spacing:.03em}
+.salon-slot.free{background:rgba(91,63,248,.15);border:1px solid rgba(91,63,248,.3);color:var(--al)}
+.salon-slot.taken{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.25);text-decoration:line-through}
+
+/* ─── MESTER DEMO ─── */
+.mest-nav{background:#060d06;padding:0 20px;height:44px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(74,222,128,.1)}
+.mest-logo{font-size:14px;font-weight:800;color:#fff}
+.mest-logo em{color:#4ade80;font-style:normal}
+.mest-hero{background:linear-gradient(160deg,#071007,#040804);padding:28px 24px;text-align:center;border-bottom:1px solid rgba(74,222,128,.1)}
+.mest-label{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#4ade80;border:1px solid rgba(74,222,128,.3);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+.mest-h1{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.03em;line-height:1.15}
+.mest-sub{font-size:11px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.mest-btns{display:flex;gap:8px;justify-content:center}
+.mest-btn-a{background:#4ade80;color:#040804;font-size:11px;font-weight:800;padding:8px 16px;border-radius:6px}
+.mest-btn-b{background:transparent;border:1px solid rgba(74,222,128,.3);color:#4ade80;font-size:11px;padding:8px 14px;border-radius:6px}
+.mest-stats{display:flex;border-bottom:1px solid rgba(74,222,128,.1)}
+.mest-stat{flex:1;padding:10px;text-align:center;border-right:1px solid rgba(74,222,128,.08)}
+.mest-stat:last-child{border-right:none}
+.mest-stat-v{font-size:16px;font-weight:800;color:#4ade80}
+.mest-stat-l{font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:.04em}
+.mest-svcs{padding:14px 20px}
+.mest-svcs-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.mest-svc-list{display:flex;flex-direction:column;gap:6px}
+.mest-svc-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.12);border-radius:8px}
+.mest-svc-name{font-size:11px;font-weight:600;color:#fff}
+.mest-svc-price{font-size:11px;font-weight:700;color:#4ade80}
+.mest-port{padding:0 20px 16px}
+.mest-port-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.mest-port-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mest-port-img{aspect-ratio:1;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px}
+
+/* INFO PANEL */
+.info-panel{display:flex;flex-direction:column;gap:20px}
+.price-box{background:rgba(91,63,248,.07);border:1px solid var(--accent);border-radius:18px;padding:36px}
+.pbadge{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:14px}
+.pamount{display:flex;align-items:baseline;gap:4px;margin-bottom:10px}
+.pcur{font-size:20px;font-weight:500;color:var(--muted);margin-top:4px}
+.pval{font-size:52px;font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1}
+.pper{font-size:14px;color:var(--muted);margin-left:4px}
+.pdesc{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.phr{height:1px;background:rgba(255,255,255,.08);margin:20px 0}
+.feats{display:flex;flex-direction:column;gap:11px;margin-bottom:24px}
+.feat{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted)}
+.fok{width:18px;height:18px;border-radius:50%;background:rgba(91,63,248,.15);border:1px solid var(--aborder);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.fok svg{color:var(--al)}
+
+/* PAYMENT + DOMENIU */
+.pay-box{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+.pay-title{padding:22px 24px 16px;font-size:15px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.06)}
+.pay-steps{display:flex;flex-direction:column}
+.pstep{padding:16px 24px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid rgba(255,255,255,.05)}
+.pstep:last-child{border-bottom:none}
+.psn{width:28px;height:28px;border-radius:50%;background:var(--adim);border:1px solid var(--aborder);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--al);flex-shrink:0;margin-top:1px}
+.psc{flex:1}
+.psl{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
+.psd{font-size:12px;color:var(--muted);line-height:1.5}
+.psa{font-size:14px;font-weight:700;color:var(--al);white-space:nowrap;padding-left:12px;margin-top:3px}
+.dom-box{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px}
+.dom-hdr{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.dom-icon{width:38px;height:38px;border-radius:8px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);display:flex;align-items:center;justify-content:center}
+.dom-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+.dom-row:last-child{border-bottom:none}
+.dom-label{color:var(--muted)}
+.dom-price{font-weight:700;color:#fff}
+.dom-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.65;padding:12px;background:rgba(255,255,255,.03);border-radius:8px}
+
+/* CTA STRIP */
+.cta-strip{background:var(--bg2);border:1px solid var(--aborder);border-radius:16px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:72px}
+.cta-strip h3{font-size:22px;margin-bottom:8px}
+.cta-strip p{font-size:15px;color:var(--muted)}
+
+/* CONTACT PAGE */
+.contact-inner{padding:120px 0 80px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-@media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:48px}}
-.contact-info{display:flex;flex-direction:column;gap:20px;margin-top:40px}
-.contact-item{display:flex;align-items:center;gap:16px}
-.contact-icon{width:44px;height:44px;border-radius:11px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.contact-icon svg{color:var(--accent-light)}
-.contact-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
-.contact-val{font-size:15px;color:#fff}
-.form-box{background:var(--bg);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:36px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.form-row{grid-template-columns:1fr}}
-.form-group{display:flex;flex-direction:column;gap:7px}
-.form-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.form-input,.form-select,.form-textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:12px 14px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;width:100%;transition:border-color .2s,background .2s;-webkit-appearance:none}
-.form-input::placeholder,.form-textarea::placeholder{color:var(--muted)}
-.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);background:rgba(91,63,248,.06)}
-.form-select option{background:#0F0F1C;color:#fff}
-.form-textarea{resize:vertical;min-height:100px;line-height:1.6}
-.form-submit{width:100%;padding:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;background:var(--accent);color:#fff;border:none;border-radius:9px;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:8px}
-.form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(91,63,248,.4)}
-.form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.cinfo{display:flex;flex-direction:column;gap:20px;margin-top:36px}
+.ci{display:flex;align-items:center;gap:16px}
+.ci-icon{width:44px;height:44px;border-radius:11px;background:var(--adim);border:1px solid var(--aborder);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-icon svg{color:var(--al)}
+.ci-l{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.ci-v{font-size:15px;color:#fff;transition:color .2s}
+.ci-v:hover{color:var(--al)}
+.form-box{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:36px}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fl{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.fi,.fs,.fta{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:12px 14px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;width:100%;transition:border-color .2s,background .2s;-webkit-appearance:none}
+.fi::placeholder,.fta::placeholder{color:var(--faint)}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--accent);background:rgba(91,63,248,.06)}
+.fi.err{border-color:#ef4444!important;animation:shake .3s ease}
+.fs option{background:#0F0F1C;color:#fff}
+.fta{resize:vertical;min-height:110px;line-height:1.6}
+.fsub{width:100%;padding:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;background:var(--accent);color:#fff;border:none;border-radius:9px;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.fsub:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(91,63,248,.4)}
+.fsub:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.fsucc{display:none;background:rgba(91,63,248,.08);border:1px solid var(--accent);border-radius:18px;padding:56px 36px;text-align:center}
+.fsucc h3{font-size:22px;margin-bottom:12px}
 
-/* Success state */
-.form-success{background:rgba(91,63,248,.08);border:1px solid var(--accent);border-radius:18px;padding:56px 36px;text-align:center;display:none}
-.form-success.show{display:block}
-.success-icon{width:56px;height:56px;border-radius:50%;background:rgba(91,63,248,.15);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
-.success-icon svg{color:var(--accent-light)}
-.form-success h3{font-size:22px;font-weight:700;color:#fff;margin-bottom:10px}
-.form-success p{font-size:15px;color:var(--muted)}
+/* FOOTER */
+footer{border-top:1px solid rgba(255,255,255,.07);padding:36px 0;position:relative;z-index:1}
+.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.flinks{display:flex;gap:28px}
+.flinks button{font-size:13px;color:var(--muted);transition:color .2s;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.flinks button:hover{color:#fff}
+.fcopy{font-size:13px;color:var(--faint)}
 
-/* ── FOOTER ── */
-footer{border-top:1px solid rgba(255,255,255,.07);padding:36px 0}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
-.footer-links{display:flex;gap:28px}
-.footer-links a{font-size:13px;color:var(--muted);transition:color .2s}
-.footer-links a:hover{color:#fff}
-.footer-copy{font-size:13px;color:var(--faint)}
-
-/* ── REVEAL ON SCROLL ── */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
-.reveal.visible{opacity:1;transform:none}
-.reveal-delay-1{transition-delay:.1s}
-.reveal-delay-2{transition-delay:.2s}
-.reveal-delay-3{transition-delay:.3s}
-
-/* ── KEYFRAMES ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* KEYFRAMES */
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
-@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-inner,.model-grid,.contact-grid,.svc-head{grid-template-columns:1fr!important}
+  .mockup{display:none}
+  .proc-grid{grid-template-columns:1fr;gap:40px}
+  .proc-step,.proc-step+.proc-step{border:none;padding:0}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .wrap{padding:0 20px}
+  nav{padding:0 20px}
+  section,.contact-inner{padding:70px 0}
+  .pay-dom-grid{grid-template-columns:1fr!important}
+  .cta-strip{flex-direction:column;text-align:center}
+}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}.tabs{flex-direction:column;align-items:center}.salon-grid{grid-template-columns:1fr}.form-row-2{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
 
+<canvas id="c" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">Pix<em>ora</em></div>
+<nav id="nav">
+  <button class="logo" onclick="go('home')">Pix<em>ora</em></button>
   <div class="nav-links">
-    <a href="#servicii" class="hide">Servicii</a>
-    <a href="#proces" class="hide">Cum lucrăm</a>
-    <a href="#preturi" class="hide">Prețuri</a>
-    <a href="#contact" class="nav-cta">Discuție gratuită</a>
+    <button onclick="go('home')">Acasă</button>
+    <button onclick="go('models')">Modele & Prețuri</button>
+    <button onclick="go('contact')" class="nav-cta">Comandă acum</button>
   </div>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="wrap">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-eyebrow"><span></span>Agenție web · Ilfov & București</div>
-        <h1>Afacerea ta merită un site<br><span class="typed-wrap" id="typed"></span><span class="cursor"></span></h1>
-        <p class="hero-sub">Construim site-uri profesionale pentru restaurante, saloane și afaceri locale. Design curat, funcțional și livrat în câteva zile.</p>
-        <div class="hero-btns">
-          <a href="#contact" class="btn-primary">
-            Vreau un site
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#servicii" class="btn-ghost">Cum funcționează</a>
-        </div>
-      </div>
-
-      <!-- Mockup -->
-      <div class="hero-mockup">
-        <div class="mockup-bar">
-          <div class="mock-dots">
-            <div class="mock-dot" style="background:#FF5F57"></div>
-            <div class="mock-dot" style="background:#FFBD2E"></div>
-            <div class="mock-dot" style="background:#28CA41"></div>
-          </div>
-          <div class="mock-url">
-            <svg class="mock-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            salonulsofia.ro
-          </div>
-        </div>
-        <div class="mockup-body">
-          <div class="mock-hero-block">
-            <div class="mock-h" style="width:75%"></div>
-            <div class="mock-h" style="width:55%;background:rgba(149,128,255,.3);margin-top:4px"></div>
-            <div class="mock-p" style="width:65%;margin-top:10px"></div>
-            <div class="mock-p" style="width:50%"></div>
-            <div class="mock-btn-demo"><div class="mock-btn-inner"></div></div>
-          </div>
-          <div class="mock-grid">
-            <div class="mock-card"><div class="mock-icon"></div><div class="mock-label"></div></div>
-            <div class="mock-card"><div class="mock-icon"></div><div class="mock-label" style="width:55%"></div></div>
-            <div class="mock-card"><div class="mock-icon"></div><div class="mock-label" style="width:80%"></div></div>
-          </div>
-          <div class="mock-tags">
-            <div class="mock-tag"><div class="pulse-dot"></div>Online 24/7</div>
-            <div class="mock-tag">Mobile-ready</div>
-            <div class="mock-tag">SEO activ</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-inner" id="ticker-inner">
-    <div class="ticker-item"><div class="ticker-sep"></div>Design premium</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Livrare în 3–5 zile</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Mobile-first</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>SEO inclus</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Fără costuri ascunse</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Hosting rapid</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Suport dedicat</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Google Analytics</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Domeniu inclus</div>
-    <!-- duplicate for seamless loop -->
-    <div class="ticker-item"><div class="ticker-sep"></div>Design premium</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Livrare în 3–5 zile</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Mobile-first</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>SEO inclus</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Fără costuri ascunse</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Hosting rapid</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Suport dedicat</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Google Analytics</div>
-    <div class="ticker-item"><div class="ticker-sep"></div>Domeniu inclus</div>
-  </div>
-</div>
-
-<!-- SERVICII -->
-<section id="servicii">
-  <div class="wrap">
-    <div class="services-header reveal">
-      <div>
-        <span class="section-label">Ce construim</span>
-        <h2>Site-uri create<br>pentru fiecare nișă.</h2>
-      </div>
-      <p class="section-intro">Nu lucrăm cu șabloane generice. Fiecare proiect pornește de la nevoile tale — funcționalități, design și conținut gândite specific pentru publicul tău.</p>
-    </div>
-    <div class="services-grid reveal">
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18M3 9h18M3 15h18M3 21h18"/></svg>
-        </div>
-        <h3>Restaurante & Cafenele</h3>
-        <p>Meniu digital, sistem de rezervări, galerie foto și Google Maps. Clienții văd tot înainte să ajungă la tine.</p>
-        <div class="service-tags"><span class="stag">Meniu digital</span><span class="stag">Rezervări</span><span class="stag">Maps</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        </div>
-        <h3>Saloane & Clinici</h3>
-        <p>Programări online 24/7, echipă, servicii și galerie înainte/după. Agenda completată automat, fără telefoane.</p>
-        <div class="service-tags"><span class="stag">Programări</span><span class="stag">Echipă</span><span class="stag">Galerie</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-        </div>
-        <h3>Magazine & Ateliere</h3>
-        <p>Catalog de produse, formulare de comandă și localizare. Vinzi și când ești închis.</p>
-        <div class="service-tags"><span class="stag">Catalog</span><span class="stag">Comenzi</span><span class="stag">Locație</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-        <h3>Meșteri & Constructori</h3>
-        <p>Portofoliu vizual cu proiecte realizate, cerere de ofertă și recenzii clienți. Câștigă contracte mai mari.</p>
-        <div class="service-tags"><span class="stag">Portofoliu</span><span class="stag">Oferte</span><span class="stag">Recenzii</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-        </div>
-        <h3>Cabinete & Birouri</h3>
-        <p>Prezentare profesională, servicii detaliate și programări. Credibilitate din prima secundă.</p>
-        <div class="service-tags"><span class="stag">Servicii</span><span class="stag">Programări</span><span class="stag">Harta</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        </div>
-        <h3>Orice afacere locală</h3>
-        <p>Nu ai site sau ai unul vechi? Te ajutăm să apari online cum merită o firmă serioasă din 2025.</p>
-        <div class="service-tags"><span class="stag">Consultanță</span><span class="stag">Redesign</span><span class="stag">Lansare</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCES -->
-<section id="proces">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="section-label">Cum lucrăm</span>
-      <h2>De la prima discuție<br>la site-ul live.</h2>
-    </div>
-    <div class="process-grid">
-      <div class="process-step reveal reveal-delay-1">
-        <div class="step-n">01</div>
-        <h3>Discuție inițială</h3>
-        <p>Ne povestești ce face afacerea ta și ce vrei să transmită site-ul. Durează 20–30 de minute, fără jargon tehnic. Nu plătești nimic pentru asta.</p>
-        <span class="process-note">Gratuit, fără obligații</span>
-      </div>
-      <div class="process-step reveal reveal-delay-2">
-        <div class="step-n">02</div>
-        <h3>Design & construcție</h3>
-        <p>În 3–5 zile lucrătoare ai o primă versiune live. Faci modificările pe care le dorești — iterăm până ești complet mulțumit.</p>
-        <span class="process-note">3–5 zile lucrătoare</span>
-      </div>
-      <div class="process-step reveal reveal-delay-3">
-        <div class="step-n">03</div>
-        <h3>Lansare & suport</h3>
-        <p>Site-ul merge live pe domeniul tău. Ai 30 de zile suport inclus. Poți alege și mentenanță lunară dacă vrei să nu te ocupi de nimic.</p>
-        <span class="process-note">30 zile suport inclus</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PREȚURI -->
-<section id="preturi">
-  <div class="wrap">
-    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:0">
-      <div>
-        <span class="section-label">Prețuri transparente</span>
-        <h2>Știi exact ce<br>plătești.</h2>
-      </div>
-      <p class="section-intro" style="padding-bottom:4px">Fără costuri ascunse, fără surprize. Toate prețurile sunt fixe și afișate clar. Plătești o singură dată pentru construcție.</p>
-    </div>
-    <div class="pricing-grid">
-      <div class="price-card reveal reveal-delay-1">
+<!-- ════════════════════════════════
+     PAGE 1 — HOME
+════════════════════════════════ -->
+<div class="page active" id="home">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="hero-inner">
         <div>
-          <div class="price-name">Starter</div>
-          <div class="price-amount"><span class="price-currency">€</span><span class="price-value">300</span><span class="price-period">plată unică</span></div>
-          <p class="price-desc" style="margin-top:10px">Tot ce ai nevoie pentru o prezență online profesională și credibilă.</p>
-        </div>
-        <div class="price-divider"></div>
-        <div class="price-features">
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Site de 3–5 pagini</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Design personalizat</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Optimizat pentru mobil</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Formular de contact</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Google Maps integrat</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Livrare în 3–5 zile</div>
-        </div>
-        <a href="#contact" class="price-btn outline">Alege Starter →</a>
-      </div>
-      <div class="price-card featured reveal reveal-delay-2">
-        <div>
-          <div class="price-name">Pro <span class="price-badge">Recomandat</span></div>
-          <div class="price-amount"><span class="price-currency">€</span><span class="price-value">800</span><span class="price-period">plată unică</span></div>
-          <p class="price-desc" style="margin-top:10px">Pentru afaceri care vor să transforme vizitatorii în clienți activi.</p>
-        </div>
-        <div class="price-divider"></div>
-        <div class="price-features">
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Tot ce include Starter</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Până la 10 pagini</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Programări / rezervări online</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Galerie foto optimizată</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>SEO tehnic configurat</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Google Reviews integrat</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>1 lună suport prioritar inclus</div>
-        </div>
-        <a href="#contact" class="price-btn primary">Alege Pro →</a>
-      </div>
-      <div class="price-card reveal reveal-delay-3">
-        <div>
-          <div class="price-name">Mentenanță</div>
-          <div class="price-amount"><span class="price-currency">€</span><span class="price-value">100</span><span class="price-period">/ lună</span></div>
-          <p class="price-desc" style="margin-top:10px">Hosting, actualizări și suport lunar. Se adaugă la orice pachet.</p>
-        </div>
-        <div class="price-divider"></div>
-        <div class="price-features">
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Hosting rapid inclus</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Actualizări de conținut</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Backup automat lunar</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Modificări mici incluse</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Suport prioritar</div>
-          <div class="feat"><div class="feat-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Raport Google Analytics</div>
-        </div>
-        <a href="#contact" class="price-btn outline">Adaugă mentenanță →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="reveal">
-        <span class="section-label">Contactează-ne</span>
-        <h2>Începem cu o<br>discuție gratuită.</h2>
-        <p style="margin-top:20px;color:var(--muted);font-size:17px;line-height:1.8;max-width:380px">Completează formularul și îți trimitem o ofertă personalizată în maxim 24 de ore. Fără obligații.</p>
-        <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <div>
-              <div class="contact-label">Email</div>
-              <a href="mailto:contact@pixora.ro" class="contact-val" style="transition:color .2s" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='#fff'">contact@pixora.ro</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div>
-              <div class="contact-label">Locație</div>
-              <span class="contact-val">Otopeni, Ilfov — servim și București</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal reveal-delay-2">
-        <div class="form-box" id="form-box">
-          <div style="display:flex;flex-direction:column;gap:18px">
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">Numele / Firma</label>
-                <input class="form-input" id="f-name" placeholder="Ex: Restaurant La Mama" type="text">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Email</label>
-                <input class="form-input" id="f-email" placeholder="email@firma.ro" type="email">
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Tipul afacerii</label>
-              <select class="form-select" id="f-type">
-                <option>Restaurant / Cafenea</option>
-                <option>Salon / Clinică</option>
-                <option>Magazin / Atelier</option>
-                <option>Cabinet / Birou</option>
-                <option>Meșteri / Constructori</option>
-                <option>Altceva</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Spune-ne mai multe (opțional)</label>
-              <textarea class="form-textarea" id="f-msg" placeholder="Ce funcționalități ai nevoie, ai deja un site vechi, buget estimat..."></textarea>
-            </div>
-            <button class="form-submit" id="form-btn" onclick="submitForm()">
-              Trimite cererea
+          <div class="hero-eyebrow"><span></span>Agenție web · România</div>
+          <h1 id="hero-h1" style="opacity:0;animation:fu .6s .2s both">
+            Afacerea ta merită<br>un site <span class="typed-color" id="typed"></span><span class="cursor"></span>
+          </h1>
+          <p style="font-size:17px;color:var(--muted);max-width:460px;line-height:1.8;margin-bottom:40px;opacity:0;animation:fu .6s .35s both">
+            Construim site-uri profesionale pentru restaurante, saloane și afaceri locale. Design curat, funcțional, livrat în câteva zile.
+          </p>
+          <div style="opacity:0;animation:fu .6s .45s both">
+            <button class="btn btn-p" onclick="go('models')">
+              Vreau un site
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
         </div>
-        <div class="form-success" id="form-success">
-          <div class="success-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="mockup" style="opacity:0;animation:fu .8s .5s both">
+          <div class="mbar">
+            <div class="mdots"><div class="mdot" style="background:#FF5F57"></div><div class="mdot" style="background:#FFBD2E"></div><div class="mdot" style="background:#28CA41"></div></div>
+            <div class="murl"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>salonulsofia.ro</div>
           </div>
-          <h3>Mesaj trimis cu succes!</h3>
-          <p>Îți răspundem în maxim 24 de ore cu o ofertă personalizată pentru afacerea ta.</p>
+          <div class="mbody">
+            <div class="mhero-b"><div class="mh" style="width:75%"></div><div class="mh" style="width:55%;background:rgba(149,128,255,.3);margin-top:4px"></div><div class="mp" style="width:65%;margin-top:10px"></div><div class="mp" style="width:50%"></div><div class="mbtn-d"><div class="mbtn-i"></div></div></div>
+            <div class="mgrid"><div class="mcard"><div class="micon"></div><div class="mlabel"></div></div><div class="mcard"><div class="micon"></div><div class="mlabel" style="width:55%"></div></div><div class="mcard"><div class="micon"></div><div class="mlabel" style="width:80%"></div></div></div>
+            <div class="mtags"><div class="mtag"><div class="pdot"></div>Online 24/7</div><div class="mtag">Mobile-ready</div><div class="mtag">SEO activ</div></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-inner">
-      <div class="nav-logo">Pix<em>ora</em></div>
-      <span class="footer-copy">© 2025 Pixora · Otopeni, Ilfov</span>
-      <div class="footer-links">
-        <a href="#servicii">Servicii</a>
-        <a href="#proces">Cum lucrăm</a>
-        <a href="#preturi">Prețuri</a>
-        <a href="#contact">Contact</a>
+  <div class="ticker">
+    <div class="tinner">
+      <div class="titem"><div class="tsep"></div>Design premium</div><div class="titem"><div class="tsep"></div>Livrare în 3–5 zile</div><div class="titem"><div class="tsep"></div>Mobile-first</div><div class="titem"><div class="tsep"></div>SEO inclus</div><div class="titem"><div class="tsep"></div>Fără costuri ascunse</div><div class="titem"><div class="tsep"></div>Hosting rapid</div><div class="titem"><div class="tsep"></div>Suport dedicat</div><div class="titem"><div class="tsep"></div>Google Analytics</div><div class="titem"><div class="tsep"></div>Domeniu .ro inclus</div>
+      <div class="titem"><div class="tsep"></div>Design premium</div><div class="titem"><div class="tsep"></div>Livrare în 3–5 zile</div><div class="titem"><div class="tsep"></div>Mobile-first</div><div class="titem"><div class="tsep"></div>SEO inclus</div><div class="titem"><div class="tsep"></div>Fără costuri ascunse</div><div class="titem"><div class="tsep"></div>Hosting rapid</div><div class="titem"><div class="tsep"></div>Suport dedicat</div><div class="titem"><div class="tsep"></div>Google Analytics</div><div class="titem"><div class="tsep"></div>Domeniu .ro inclus</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="svc-head reveal">
+        <div><span class="eyebrow">Ce construim</span><h2>Site-uri create<br>pentru fiecare nișă.</h2></div>
+        <p style="font-size:17px;color:var(--muted);line-height:1.8;max-width:440px">Nu lucrăm cu șabloane generice. Fiecare proiect e gândit specific pentru nevoile tale și publicul tău.</p>
+      </div>
+      <div class="svc-grid reveal">
+        <div class="svc"><div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3h18M3 9h18M3 15h18M3 21h18"/></svg></div><h3>Restaurante & Cafenele</h3><p>Meniu digital, rezervări, galerie și Google Maps. Clienții văd tot înainte să ajungă.</p><div class="stags"><span class="stag">Meniu</span><span class="stag">Rezervări</span><span class="stag">Maps</span></div></div>
+        <div class="svc"><div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Saloane & Clinici</h3><p>Programări online 24/7, echipă, servicii și galerie înainte/după.</p><div class="stags"><span class="stag">Programări</span><span class="stag">Echipă</span><span class="stag">Galerie</span></div></div>
+        <div class="svc"><div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><h3>Magazine & Ateliere</h3><p>Catalog de produse, formulare de comandă și localizare.</p><div class="stags"><span class="stag">Catalog</span><span class="stag">Comenzi</span><span class="stag">Locație</span></div></div>
+        <div class="svc"><div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><h3>Meșteri & Constructori</h3><p>Portofoliu vizual, cerere de ofertă și recenzii clienți.</p><div class="stags"><span class="stag">Portofoliu</span><span class="stag">Oferte</span><span class="stag">Recenzii</span></div></div>
+        <div class="svc"><div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3>Cabinete & Birouri</h3><p>Prezentare profesională, servicii detaliate și programări.</p><div class="stags"><span class="stag">Servicii</span><span class="stag">Programări</span><span class="stag">Hartă</span></div></div>
+        <div class="svc"><div class="svc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><h3>Orice afacere locală</h3><p>Nu ai site sau ai unul vechi? Apari online cum merită o firmă serioasă.</p><div class="stags"><span class="stag">Consultanță</span><span class="stag">Redesign</span><span class="stag">Lansare</span></div></div>
+      </div>
+      <div style="text-align:center;margin-top:48px" class="reveal">
+        <button class="btn btn-p" onclick="go('models')" style="font-size:15px;padding:14px 32px">
+          Vezi modele & prețuri <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="hr"></div></div>
+
+  <section class="proc-bg">
+    <div class="wrap">
+      <div class="reveal"><span class="eyebrow">Cum lucrăm</span><h2>De la prima discuție<br>la site-ul live.</h2></div>
+      <div class="proc-grid">
+        <div class="proc-step reveal rd1"><div class="snum">01</div><h3>Alegi modelul</h3><p>Intri pe pagina de modele, vezi cum arată fiecare tip de site și ce include. Alegi ce ți se potrivește și trimiți o comandă.</p><span class="proc-note">Fără obligații</span></div>
+        <div class="proc-step reveal rd2"><div class="snum">02</div><h3>Construim împreună</h3><p>În 3–5 zile ai prima versiune live. Faci modificările pe care le dorești — iterăm până ești 100% mulțumit.</p><span class="proc-note">3–5 zile lucrătoare</span></div>
+        <div class="proc-step reveal rd3"><div class="snum">03</div><h3>Lansare & suport</h3><p>Site-ul merge live pe domeniul tău .ro. Ai 30 de zile suport inclus și poți alege mentenanță lunară opțional.</p><span class="proc-note">30 zile suport inclus</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap"><div class="foot">
+    <button class="logo" onclick="go('home')">Pix<em>ora</em></button>
+    <span class="fcopy">© 2025 Pixora · România</span>
+    <div class="flinks"><button onclick="go('home')">Acasă</button><button onclick="go('models')">Modele & Prețuri</button><button onclick="go('contact')">Contact</button></div>
+  </div></div></footer>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 2 — MODELS
+════════════════════════════════ -->
+<div class="page" id="models">
+  <div class="models-header">
+    <div class="models-glow"></div>
+    <div class="wrap" style="position:relative;z-index:1">
+      <span class="eyebrow" style="display:block;text-align:center">Modele & Prețuri</span>
+      <h1 style="font-size:clamp(2.4rem,4.5vw,3.6rem)">Alege modelul<br>potrivit afacerii tale.</h1>
+      <p style="font-size:17px;color:var(--muted);max-width:500px;margin:20px auto 0;line-height:1.8">Fiecare model include un site real, funcțional, livrat în 3–5 zile. Prețuri fixe, fără surprize.</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="tabs">
+      <button class="tab active" onclick="showModel('restaurant',this)">Restaurant / Cafenea</button>
+      <button class="tab" onclick="showModel('salon',this)">Salon / Clinică</button>
+      <button class="tab" onclick="showModel('mester',this)">Meșteri / Constructori</button>
+    </div>
+  </div>
+
+  <section style="padding-top:0;position:relative;z-index:1"><div class="wrap">
+
+    <!-- ── RESTAURANT ── -->
+    <div class="model-pane active" id="mp-restaurant">
+      <div class="model-grid">
+        <div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Exemplu — cum ar arăta site-ul tău</div>
+          <div class="browser">
+            <div class="bbar"><div class="bdots"><div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FFBD2E"></div><div class="bdot" style="background:#28CA41"></div></div><div class="burl"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>restaurantlamama.ro</div></div>
+            <div class="rest">
+              <div class="rest-nav">
+                <div class="rest-logo">La Mama</div>
+                <div class="rest-nav-links"><span>Meniu</span><span>Rezervări</span><span>Galerie</span><span>Contact</span></div>
+              </div>
+              <div class="rest-hero">
+                <div class="rest-hero-label">Restaurant tradițional · Din 1998</div>
+                <div class="rest-hero-h1">Gust autentic,<br>atmosferă caldă.</div>
+                <div class="rest-hero-sub">Bucătărie tradițională românească gătită cu ingrediente locale.<br>Rezervări pentru grupuri de până la 80 persoane.</div>
+                <div class="rest-hero-btns"><div class="rest-btn-a">Rezervă o masă →</div><div class="rest-btn-b">Vezi meniul</div></div>
+              </div>
+              <div class="rest-info-bar">
+                <div class="rest-info-item"><div class="rest-info-label">Program</div><div class="rest-info-val">Lu–Du: 12:00–23:00</div></div>
+                <div class="rest-info-item"><div class="rest-info-label">Telefon</div><div class="rest-info-val">Rezervare online</div></div>
+                <div class="rest-info-item"><div class="rest-info-label">Capacitate</div><div class="rest-info-val">80 locuri + terasă</div></div>
+              </div>
+              <div class="rest-menu-section">
+                <div class="rest-menu-cat">
+                  <div class="rest-cat active">Supe & Ciorbe</div>
+                  <div class="rest-cat">Fel principal</div>
+                  <div class="rest-cat">Grătar</div>
+                  <div class="rest-cat">Deserturi</div>
+                </div>
+                <div class="rest-items">
+                  <div class="rest-item"><div class="rest-item-l"><div class="rest-item-name">Ciorbă de burtă</div><div class="rest-item-desc">Rețetă tradițională, smântână, mujdei de usturoi</div></div><div class="rest-item-price">28 lei</div></div>
+                  <div class="rest-item"><div class="rest-item-l"><div class="rest-item-name">Ciorbă rădăuțeană</div><div class="rest-item-desc">Piept de pui, smântână, ardei iute</div></div><div class="rest-item-price">26 lei</div></div>
+                  <div class="rest-item"><div class="rest-item-l"><div class="rest-item-name">Borș de pește</div><div class="rest-item-desc">Crap, știucă, legume proaspete, leuștean</div></div><div class="rest-item-price">32 lei</div></div>
+                </div>
+              </div>
+              <div class="rest-footer">
+                <div class="rest-badge badge-green"><div style="width:5px;height:5px;border-radius:50%;background:#4ade80"></div>Rezervări online</div>
+                <div class="rest-badge">Google Maps</div>
+                <div class="rest-badge">Meniu digital</div>
+                <div class="rest-badge">Galerie foto</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">Site-ul tău va arăta similar, cu datele și brandingul afacerii tale.</p>
+        </div>
+        <div class="info-panel">
+          <div class="price-box">
+            <div class="pbadge">Model Restaurant</div>
+            <div class="pamount"><span class="pcur">€</span><span class="pval">400</span></div>
+            <p class="pdesc">Site complet pentru restaurant sau cafenea, cu tot ce ai nevoie să atragi și să convertești clienți noi.</p>
+            <div class="phr"></div>
+            <div class="feats">
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Pagini: Acasă, Meniu, Galerie, Rezervări, Contact</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Meniu digital cu categorii și prețuri</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Formular de rezervare masă</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Galerie foto cu lightbox</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Integrare Google Maps & recenzii</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Program de funcționare vizibil</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Optimizat pentru mobil & SEO</div>
+            </div>
+            <button class="btn btn-p" onclick="go('contact','restaurant')" style="width:100%;justify-content:center;font-size:15px;padding:14px">Comandă acest model →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SALON ── -->
+    <div class="model-pane" id="mp-salon">
+      <div class="model-grid">
+        <div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Exemplu — cum ar arăta site-ul tău</div>
+          <div class="browser">
+            <div class="bbar"><div class="bdots"><div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FFBD2E"></div><div class="bdot" style="background:#28CA41"></div></div><div class="burl"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>salonelena.ro</div></div>
+            <div>
+              <div class="salon-nav">
+                <div class="salon-logo">Salon <em>Elena</em></div>
+                <div class="rest-nav-links"><span style="font-size:11px;color:rgba(255,255,255,.4)">Servicii</span><span style="font-size:11px;color:rgba(255,255,255,.4)">Echipă</span><span style="font-size:11px;color:rgba(255,255,255,.4)">Programare</span></div>
+              </div>
+              <div class="salon-hero">
+                <div class="salon-label">Salon de frumusețe · Est. 2015</div>
+                <div class="salon-h1">Frumusețea ta,<br>redefinită.</div>
+                <div class="salon-sub">Echipă profesionistă cu peste 9 ani de experiență.<br>Programări online 24/7, fără apeluri telefonice.</div>
+                <div class="salon-btn">Programează-te acum →</div>
+              </div>
+              <div class="salon-stats">
+                <div class="salon-stat"><div class="salon-stat-v">9+</div><div class="salon-stat-l">Ani experiență</div></div>
+                <div class="salon-stat"><div class="salon-stat-v">2400+</div><div class="salon-stat-l">Clienți fideli</div></div>
+                <div class="salon-stat"><div class="salon-stat-v">4.9★</div><div class="salon-stat-l">Rating Google</div></div>
+                <div class="salon-stat"><div class="salon-stat-v">6</div><div class="salon-stat-l">Specialiști</div></div>
+              </div>
+              <div class="salon-svcs">
+                <div class="salon-svcs-title">Serviciile noastre</div>
+                <div class="salon-grid">
+                  <div class="salon-card"><div class="salon-card-top"><div><div class="salon-card-name">Tuns & Coafat</div><div class="salon-card-time">45–60 min</div></div><div class="salon-card-price">80 lei</div></div></div>
+                  <div class="salon-card"><div class="salon-card-top"><div><div class="salon-card-name">Vopsit complet</div><div class="salon-card-time">90–120 min</div></div><div class="salon-card-price">180 lei</div></div></div>
+                  <div class="salon-card"><div class="salon-card-top"><div><div class="salon-card-name">Manichiură gel</div><div class="salon-card-time">45 min</div></div><div class="salon-card-price">70 lei</div></div></div>
+                  <div class="salon-card"><div class="salon-card-top"><div><div class="salon-card-name">Tratament keratină</div><div class="salon-card-time">120 min</div></div><div class="salon-card-price">250 lei</div></div></div>
+                </div>
+              </div>
+              <div class="salon-prog">
+                <div class="salon-prog-title">Locuri disponibile — Luni 23 Dec</div>
+                <div class="salon-slots">
+                  <div class="salon-slot taken">09:00</div>
+                  <div class="salon-slot taken">10:30</div>
+                  <div class="salon-slot free">12:00</div>
+                  <div class="salon-slot free">13:30</div>
+                  <div class="salon-slot taken">15:00</div>
+                  <div class="salon-slot free">16:30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">Site-ul tău va arăta similar, cu datele și brandingul afacerii tale.</p>
+        </div>
+        <div class="info-panel">
+          <div class="price-box">
+            <div class="pbadge">Model Salon / Clinică</div>
+            <div class="pamount"><span class="pcur">€</span><span class="pval">450</span></div>
+            <p class="pdesc">Site complet cu programări online, ideal pentru saloane și clinici care vor să elimine apelurile telefonice.</p>
+            <div class="phr"></div>
+            <div class="feats">
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Pagini: Acasă, Servicii, Echipă, Galerie, Programare, Contact</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Sistem de programări cu calendar interactiv</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Lista servicii cu durate și prețuri</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Prezentare echipă cu fotografii</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Galerie înainte/după cu lightbox</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Google Maps & recenzii integrate</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Optimizat pentru mobil & SEO</div>
+            </div>
+            <button class="btn btn-p" onclick="go('contact','salon')" style="width:100%;justify-content:center;font-size:15px;padding:14px">Comandă acest model →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MESTER ── -->
+    <div class="model-pane" id="mp-mester">
+      <div class="model-grid">
+        <div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Exemplu — cum ar arăta site-ul tău</div>
+          <div class="browser">
+            <div class="bbar"><div class="bdots"><div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FFBD2E"></div><div class="bdot" style="background:#28CA41"></div></div><div class="burl"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>constructiiionescu.ro</div></div>
+            <div>
+              <div class="mest-nav">
+                <div class="mest-logo">Ionescu <em>Construct</em></div>
+                <div class="rest-nav-links"><span style="font-size:11px;color:rgba(255,255,255,.4)">Servicii</span><span style="font-size:11px;color:rgba(255,255,255,.4)">Portofoliu</span><span style="font-size:11px;color:rgba(255,255,255,.4)">Ofertă</span></div>
+              </div>
+              <div class="mest-hero">
+                <div class="mest-label">Construcții & Renovări · Licențiat ANRE</div>
+                <div class="mest-h1">Calitate garantată,<br>termen respectat.</div>
+                <div class="mest-sub">Peste 15 ani de experiență în construcții, renovări și amenajări interioare.<br>Lucrăm în toată țara cu echipe specializate.</div>
+                <div class="mest-btns"><div class="mest-btn-a">Cere ofertă gratuită →</div><div class="mest-btn-b">Vezi portofoliu</div></div>
+              </div>
+              <div class="mest-stats">
+                <div class="mest-stat"><div class="mest-stat-v">15+</div><div class="mest-stat-l">Ani experiență</div></div>
+                <div class="mest-stat"><div class="mest-stat-v">340+</div><div class="mest-stat-l">Lucrări finalizate</div></div>
+                <div class="mest-stat"><div class="mest-stat-v">4.8★</div><div class="mest-stat-l">Google Reviews</div></div>
+                <div class="mest-stat"><div class="mest-stat-v">12</div><div class="mest-stat-l">Specialiști</div></div>
+              </div>
+              <div class="mest-svcs">
+                <div class="mest-svcs-title">Servicii principale</div>
+                <div class="mest-svc-list">
+                  <div class="mest-svc-item"><div class="mest-svc-name">Construcții la roșu & structuri</div><div class="mest-svc-price">Ofertă personalizată</div></div>
+                  <div class="mest-svc-item"><div class="mest-svc-name">Renovări complete interioare</div><div class="mest-svc-price">De la 80 €/mp</div></div>
+                  <div class="mest-svc-item"><div class="mest-svc-name">Instalații sanitare & termice</div><div class="mest-svc-price">Ofertă personalizată</div></div>
+                </div>
+              </div>
+              <div class="mest-port">
+                <div class="mest-port-title">Lucrări recente</div>
+                <div class="mest-port-grid">
+                  <div class="mest-port-img">🏠</div>
+                  <div class="mest-port-img">🔨</div>
+                  <div class="mest-port-img">🪟</div>
+                  <div class="mest-port-img">🛁</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">Site-ul tău va arăta similar, cu fotografiile și datele tale reale.</p>
+        </div>
+        <div class="info-panel">
+          <div class="price-box">
+            <div class="pbadge">Model Meșteri / Constructori</div>
+            <div class="pamount"><span class="pcur">€</span><span class="pval">350</span></div>
+            <p class="pdesc">Site de portofoliu profesional pentru meșteri și constructori care vor să atragă contracte mai mari.</p>
+            <div class="phr"></div>
+            <div class="feats">
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Pagini: Acasă, Servicii, Portofoliu, Despre, Contact</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Galerie portofoliu cu fotografii reale</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Formular de cerere ofertă</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Secțiune recenzii & statistici</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Lista servicii cu prețuri orientative</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Google Maps & date de contact</div>
+              <div class="feat"><div class="fok"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="2 6 5 9 10 3"/></svg></div>Optimizat pentru mobil & SEO</div>
+            </div>
+            <button class="btn btn-p" onclick="go('contact','mester')" style="width:100%;justify-content:center;font-size:15px;padding:14px">Comandă acest model →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATĂ + DOMENIU -->
+    <div class="pay-dom-grid reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:72px">
+      <div class="pay-box">
+        <div class="pay-title">Cum funcționează plata</div>
+        <div class="pay-steps">
+          <div class="pstep"><div class="psn">1</div><div class="psc"><div class="psl">Avans la comandă — 30%</div><div class="psd">Plătești 30% când confirmi comanda. Aceasta rezervă locul tău și demarăm imediat.</div></div><div class="psa">30%</div></div>
+          <div class="pstep"><div class="psn">2</div><div class="psc"><div class="psl">Rest la livrare — 70%</div><div class="psd">Plătești restul de 70% doar după ce site-ul e gata și ești mulțumit. Nicio surpriză.</div></div><div class="psa">70%</div></div>
+          <div class="pstep"><div class="psn">3</div><div class="psc"><div class="psl">Mentenanță lunară (opțional)</div><div class="psd">Hosting, actualizări și backup lunar — 80€/lună, adăugat separat dacă dorești.</div></div><div class="psa">opțional</div></div>
+        </div>
+      </div>
+      <div class="dom-box">
+        <div class="dom-hdr">
+          <div class="dom-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div><div style="font-size:15px;font-weight:700;color:#fff">Domeniu .ro</div><div style="font-size:12px;color:var(--muted)">Ce înseamnă și cât costă</div></div>
+        </div>
+        <div class="dom-row"><span class="dom-label">Cumpărare domeniu (ex: firma.ro)</span><span class="dom-price" style="color:#fbbf24">~150 lei / an</span></div>
+        <div class="dom-row"><span class="dom-label">Hosting (inclus în mentenanță)</span><span class="dom-price">inclus</span></div>
+        <div class="dom-row"><span class="dom-label">Configurare și conectare</span><span class="dom-price">inclus</span></div>
+        <div class="dom-note">Domeniul este adresa ta pe internet (ex: <strong>restaurantul-tau.ro</strong>). Se plătește o dată pe an direct la registrul .ro — noi ne ocupăm de tot procesul fără costuri suplimentare.</div>
+      </div>
+    </div>
+
+    <div class="cta-strip reveal">
+      <div><h3>Nu știi ce model ți se potrivește?</h3><p>Scrie-ne și îți recomandăm ce funcționează cel mai bine pentru afacerea ta.</p></div>
+      <button class="btn btn-p" onclick="go('contact')" style="font-size:15px;padding:14px 32px;white-space:nowrap">Contactează-ne →</button>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap"><div class="foot">
+    <button class="logo" onclick="go('home')">Pix<em>ora</em></button>
+    <span class="fcopy">© 2025 Pixora · România</span>
+    <div class="flinks"><button onclick="go('home')">Acasă</button><button onclick="go('models')">Modele</button><button onclick="go('contact')">Contact</button></div>
+  </div></div></footer>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 3 — CONTACT
+════════════════════════════════ -->
+<div class="page" id="contact">
+  <div class="contact-inner">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Contactează-ne</span>
+          <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:20px">Hai să construim<br>site-ul tău.</h1>
+          <p style="font-size:17px;color:var(--muted);line-height:1.8;max-width:380px;margin-bottom:48px">Completează formularul și îți răspundem în maxim 24 de ore cu o ofertă personalizată. Fără obligații.</p>
+          <div class="cinfo">
+            <div class="ci">
+              <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9580FF" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div><div class="ci-l">Email</div><a href="mailto:dimitrieanic@gmail.com" class="ci-v">dimitrieanic@gmail.com</a></div>
+            </div>
+            <div class="ci">
+              <div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9580FF" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><div class="ci-l">Zonă de activitate</div><span class="ci-v" style="cursor:default">Toată România</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="form-box" id="fbox">
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <div class="form-row-2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div class="fg"><label class="fl">Numele / Firma</label><input class="fi" id="fn" placeholder="Ex: Restaurant La Mama" type="text"></div>
+                <div class="fg"><label class="fl">Email</label><input class="fi" id="fe" placeholder="email@firma.ro" type="email"></div>
+              </div>
+              <div class="fg">
+                <label class="fl">Model dorit</label>
+                <select class="fs" id="fm">
+                  <option value="Restaurant / Cafenea — 400€">Restaurant / Cafenea — 400€</option>
+                  <option value="Salon / Clinică — 450€">Salon / Clinică — 450€</option>
+                  <option value="Meșteri / Constructori — 350€">Meșteri / Constructori — 350€</option>
+                  <option value="Altceva / Nu știu încă">Altceva / Nu știu încă</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl">Mesaj (opțional)</label><textarea class="fta" id="fmsg" placeholder="Spune-ne câte ceva despre afacerea ta, ai deja un site vechi, ce funcționalități îți dorești..."></textarea></div>
+              <button class="fsub" id="fsub" onclick="sendForm()">
+                Trimite comanda
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p style="font-size:12px;color:var(--faint);text-align:center;line-height:1.6">Nu trimitem spam. Răspundem în maxim 24 de ore.</p>
+            </div>
+          </div>
+          <div class="fsucc" id="fsucc">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(91,63,248,.15);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 24px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9580FF" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <h3>Mesaj trimis!</h3>
+            <p style="color:var(--muted);font-size:15px;margin-top:10px;line-height:1.7">Îți răspundem în maxim 24 de ore la adresa de email introdusă, cu o ofertă personalizată.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</footer>
+  <footer><div class="wrap"><div class="foot">
+    <button class="logo" onclick="go('home')">Pix<em>ora</em></button>
+    <span class="fcopy">© 2025 Pixora · România</span>
+    <div class="flinks"><button onclick="go('home')">Acasă</button><button onclick="go('models')">Modele</button><button onclick="go('contact')">Contact</button></div>
+  </div></div></footer>
+</div>
 
 <script>
-// ── TYPED HERO ──
+/* ── ROUTER ── */
+function go(page, model) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  window.scrollTo(0,0);
+  setTimeout(initReveal, 60);
+  if (model) {
+    const sel = document.getElementById('fm');
+    for (let o of sel.options) {
+      if (o.value.toLowerCase().includes(model.toLowerCase())) { o.selected = true; break; }
+    }
+  }
+}
+
+/* ── TABS ── */
+function showModel(id, btn) {
+  document.querySelectorAll('.model-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('mp-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── TYPED — pornit după ce DOM e gata ── */
 const words = ['care vinde.', 'care impresionează.', 'profesional.', 'care funcționează.'];
-let wi = 0, ci = 0, deleting = false;
-const el = document.getElementById('typed');
-
-function type() {
-  const word = words[wi];
-  if (!deleting) {
-    el.textContent = word.slice(0, ++ci);
-    if (ci === word.length) { deleting = true; setTimeout(type, 2000); return; }
-  } else {
-    el.textContent = word.slice(0, --ci);
-    if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+let wi = 0, ci = 0, del = false;
+function runTyped() {
+  const el = document.getElementById('typed');
+  if (!el) return;
+  function tick() {
+    const w = words[wi];
+    if (!del) { el.textContent = w.slice(0, ++ci); if (ci === w.length) { del = true; setTimeout(tick, 2000); return; } }
+    else { el.textContent = w.slice(0, --ci); if (ci === 0) { del = false; wi = (wi + 1) % words.length; } }
+    setTimeout(tick, del ? 50 : 90);
   }
-  setTimeout(type, deleting ? 50 : 90);
+  tick();
 }
-type();
+window.addEventListener('DOMContentLoaded', runTyped);
 
-// ── SCROLL REVEAL ──
-const reveals = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.12 });
-reveals.forEach(r => obs.observe(r));
-
-// ── FORM ──
-function submitForm() {
-  const name = document.getElementById('f-name').value.trim();
-  const email = document.getElementById('f-email').value.trim();
-  if (!name || !email) {
-    ['f-name','f-email'].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el.value.trim()) { el.style.borderColor = '#ef4444'; setTimeout(() => el.style.borderColor = '', 2000); }
-    });
-    return;
-  }
-  const btn = document.getElementById('form-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:spin .8s linear infinite"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg> Se trimite...';
-  setTimeout(() => {
-    document.getElementById('form-box').style.display = 'none';
-    document.getElementById('form-success').classList.add('show');
-  }, 1200);
+/* ── REVEAL ── */
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); obs.unobserve(e.target); } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal:not(.v)').forEach(r => obs.observe(r));
 }
+window.addEventListener('DOMContentLoaded', initReveal);
 
-// ── NAV HIDE ON SCROLL DOWN ──
+/* ── NAV ── */
 let lastY = 0;
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
-  document.querySelector('nav').style.transform = y > lastY && y > 100 ? 'translateY(-100%)' : '';
-  document.querySelector('nav').style.transition = 'transform .3s';
+  document.getElementById('nav').style.transform = y > lastY && y > 80 ? 'translateY(-100%)' : 'translateY(0)';
   lastY = y;
 });
 
-// ── CANVAS PARTICLES ──
-const canvas = document.createElement('canvas');
-canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7';
-document.body.prepend(canvas);
-const ctx = canvas.getContext('2d');
+/* ── CANVAS PARTICLES ── */
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
 let W, H, pts;
-
-function initCanvas() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-  pts = Array.from({length:60}, () => ({
-    x: Math.random()*W, y: Math.random()*H,
-    vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.25,
-    r: Math.random()*1.2+.3
-  }));
+function initC() {
+  W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+  pts = Array.from({length:60}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, r:Math.random()*1.1+.3}));
 }
-initCanvas();
-window.addEventListener('resize', initCanvas);
-
-function drawCanvas() {
-  ctx.clearRect(0,0,W,H);
-  for (const p of pts) {
-    p.x = (p.x+p.vx+W)%W;
-    p.y = (p.y+p.vy+H)%H;
-  }
+initC(); window.addEventListener('resize', initC);
+function drawC() {
+  cx.clearRect(0,0,W,H);
+  for (const p of pts) { p.x=(p.x+p.vx+W)%W; p.y=(p.y+p.vy+H)%H; }
   for (let i=0;i<pts.length;i++) {
     for (let j=i+1;j<pts.length;j++) {
-      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<140){
-        ctx.beginPath();
-        ctx.strokeStyle=`rgba(91,63,248,${(1-d/140)*.12})`;
-        ctx.lineWidth=.5;
-        ctx.moveTo(pts[i].x,pts[i].y);
-        ctx.lineTo(pts[j].x,pts[j].y);
-        ctx.stroke();
-      }
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+      if (d<130) { cx.beginPath(); cx.strokeStyle=`rgba(91,63,248,${(1-d/130)*.11})`; cx.lineWidth=.5; cx.moveTo(pts[i].x,pts[i].y); cx.lineTo(pts[j].x,pts[j].y); cx.stroke(); }
     }
-    ctx.beginPath();
-    ctx.arc(pts[i].x,pts[i].y,pts[i].r,0,Math.PI*2);
-    ctx.fillStyle='rgba(149,128,255,.35)';
-    ctx.fill();
+    cx.beginPath(); cx.arc(pts[i].x,pts[i].y,pts[i].r,0,Math.PI*2); cx.fillStyle='rgba(149,128,255,.3)'; cx.fill();
   }
-  requestAnimationFrame(drawCanvas);
+  requestAnimationFrame(drawC);
 }
-drawCanvas();
+drawC();
 
-// spin keyframe for loader
-const style = document.createElement('style');
-style.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
-document.head.appendChild(style);
+/* ── EMAIL — fetch direct la EmailJS REST API (nu SDK) ── */
+async function sendForm() {
+  const fn = document.getElementById('fn');
+  const fe = document.getElementById('fe');
+  let ok = true;
+  [fn, fe].forEach(el => { el.classList.remove('err'); if (!el.value.trim()) { el.classList.add('err'); ok = false; } });
+  if (!ok) return;
+
+  const btn = document.getElementById('fsub');
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin .8s linear infinite"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg> Se trimite...';
+
+  try {
+    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: 'YOUR_SERVICE_ID',
+        template_id: 'YOUR_TEMPLATE_ID',
+        user_id: 'YOUR_PUBLIC_KEY',
+        template_params: {
+          from_name: fn.value.trim(),
+          from_email: fe.value.trim(),
+          model: document.getElementById('fm').value,
+          message: document.getElementById('fmsg').value || '—'
+        }
+      })
+    });
+    if (res.ok) {
+      document.getElementById('fbox').style.display = 'none';
+      document.getElementById('fsucc').style.display = 'block';
+    } else {
+      throw new Error('send failed');
+    }
+  } catch(e) {
+    btn.disabled = false;
+    btn.innerHTML = 'Trimite comanda <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    alert('Eroare la trimitere. Scrie-ne direct la dimitrieanic@gmail.com');
+  }
+}
 </script>
 </body>
 </html>
